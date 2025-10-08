@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard | EarthScape Climate Agency</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background: #f5f7fa;
+        }
+
+        header {
+            background: #007bff;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        .card h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #555;
+        }
+
+        footer {
+            background: #007bff;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .alert {
+            background: #ffeeba;
+            padding: 10px;
+            border-radius: 5px;
+            color: #856404;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h2>🌍 EarthScape Climate Portal</h2>
+        <nav>
+            <a href="#">Dashboard</a>
+            <a href="#">Reports</a>
+            <a href="#">Alerts</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <div class="card">
+            <h3>📊 Climate Data Summary</h3>
+            <p>View current climate metrics including temperature, rainfall, and air quality trends.</p>
+            <div class="alert">⚠️ Rising temperature anomaly detected in Asia-Pacific region.</div>
+        </div>
+
+        <div class="card">
+            <h3>🌦️ Real-Time Weather Feed</h3>
+            <p>Live data from integrated weather stations and environmental sensors.</p>
+        </div>
+
+        <div class="card">
+            <h3>📈 Predictive Analysis</h3>
+            <p>View predictions for upcoming week’s temperature and precipitation levels.</p>
+        </div>
+
+        <div class="card">
+            <h3>🔔 Notifications</h3>
+            <p>No new alerts at this time.</p>
+        </div>
+
+
+    </main>
+    <main class="dashboard">
+        <div class="card-body">
+            {% include "climate/record_list.html" with records=records %}
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2025 EarthScape Climate Agency — All Rights Reserved
+    </footer>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+
+<body class="bg-light">
+
+    <div class="container py-4">
+
+        <div class="    row  d-flex justify-content-between align-items-center mb-4">
+            <h3 class="col-md-8">Welcome, {{ user.username }}</h3>
+            <div class="col-md-3">
+                <a href="{% url 'logout' %}" class="btn btn-danger btn-sm">Logout</a>
+            </div>
+        </div>
+
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                Add New Climate Record
+            </div>
+            <div class="card-body">
+                {% include "climate/record_form.html" %}
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                All Climate Records
+            </div>
+            <div class="card-body">
+                {% include "climate/record_list.html" with records=records %}
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html> -->

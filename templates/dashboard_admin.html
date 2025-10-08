@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <title>Admin Dashboard | EarthScape Climate Agency</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            background: #f5f6f7;
+        }
+
+        aside {
+            width: 250px;
+            background: #2c3e50;
+            color: white;
+            height: 100vh;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+        }
+
+        aside h2 {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        aside a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            display: block;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        aside a:hover {
+            background: #1abc9c;
+        }
+
+        main {
+            margin-left: 250px;
+            padding: 30px;
+            flex-grow: 1;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        .card h3 {
+            color: #2c3e50;
+        }
+
+        .card p {
+            color: #555;
+        }
+
+        .upload-btn {
+            background: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .upload-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <aside>
+        <h2>Admin Panel</h2>
+        <a href="#">Dashboard</a>
+        <a href="#">Manage Users</a>
+        <a href="#">Upload Data</a>
+        <a href="#">Machine Learning Models</a>
+        <a href="#">System Health</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </aside>
+
+    <main>
+        <div class="dashboard-header">
+            <h2>Welcome, Admin</h2>
+            <button class="upload-btn">+ Upload Dataset</button>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <h3>📁 Total Datasets</h3>
+                <p>134 datasets stored in HDFS</p>
+            </div>
+            <div class="card">
+                <h3>👥 Active Users</h3>
+                <p>57 registered climate analysts</p>
+            </div>
+            <div class="card">
+                <h3>⚙️ Running Jobs</h3>
+                <p>4 active Hadoop MapReduce jobs</p>
+            </div>
+            <div class="card">
+                <h3>🚨 Alerts</h3>
+                <p>2 critical system warnings detected</p>
+            </div>
+
+
+
+
+        </div>
+
+
+        <div class="container py-4" style="margin-top: 20px;">
+            <div class="card-body">
+                {% include "climate/record_list.html" with records=records %}
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+
+<body class="bg-light">
+
+    <div class="container py-4">
+
+        <div class="    row  d-flex justify-content-between align-items-center mb-4">
+            <h3 class="col-md-8">Welcome, {{ user.username }}</h3>
+            <div class="col-md-3">
+                <a href="{% url 'logout' %}" class="btn btn-danger btn-sm">Logout</a>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                All Climate Records
+            </div>
+            <div class="card-body">
+                {% include "climate/record_list.html" with records=records %}
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html> -->
